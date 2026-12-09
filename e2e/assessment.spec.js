@@ -53,6 +53,14 @@ for (const assessment of ASSESSMENTS) {
       await expect(page.getByRole('img', { name: 'Puntaje estimado 0 de 100' })).toBeVisible();
     });
 
+    test('records completion once without submitting personal data', async ({ page }) => {
+      await completeAssessment(page, assessment.path, 2);
+      const completions = () => page.evaluate(() => (window.dataLayer || []).filter((entry) => entry.event === 'assessment_completed'));
+      expect(await completions()).toEqual([{ event: 'assessment_completed', assessment_type: assessment.type }]);
+      await page.reload();
+      expect(await completions()).toHaveLength(0);
+    });
+
     test('all highest answers land on the last stage with score 100', async ({ page }) => {
       await completeAssessment(page, assessment.path, 4);
       await expect(page.locator('.assessment-title')).toHaveText(assessment.stageFour);

@@ -14,10 +14,10 @@ import ArrowRight from './icons/ArrowRight.astro';
         </h2>
         <p class="text-gray-500 mb-8">{contactForm.description}</p>
 
-        <form action={contactForm.formAction} method="POST" class="space-y-4">
+        <form action={contactForm.formAction} method="POST" class="space-y-4" data-commercial-contact-form>
           <!-- FormSubmit config -->
           <input type="hidden" name="_subject" value="Nuevo contacto desde appsdelsur.cl" />
-          <input type="hidden" name="_next" value="https://appsdelsur.cl/#contacto" />
+          <input type="hidden" name="_next" value="https://appsdelsur.cl/?contacto=enviado#contacto" />
           <input type="hidden" name="_captcha" value="false" />
           <input type="hidden" name="_template" value="table" />
           <input type="text" name="_honey" style="display:none" />

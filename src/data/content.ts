@@ -1,10 +1,10 @@
 export const siteConfig = {
-  title: 'Software a Medida para Empresas del Sur de Chile | Apps del Sur',
+  title: 'Software a medida para empresas del Maule | Apps del Sur',
   description:
-    'Software a medida para empresas del sur de Chile. Apps del Sur desarrolla sistemas web, apps móviles e integraciones adaptadas a operaciones agrícolas, servicios y pymes.',
+    'Desde Talca desarrollamos software a medida para pymes del Maule y centro-sur: sistemas web, apps de terreno e integraciones para ordenar su operación.',
   keywords:
     'software a medida Chile, desarrollo software a medida, software para pymes Chile, aplicaciones web a medida, apps móviles empresas Chile, automatización procesos, software agrícola Chile, Apps del Sur, Maule, O\'Higgins, Ñuble',
-  ogTitle: 'Apps del Sur — Software a Medida para Empresas del Sur de Chile',
+  ogTitle: 'Software a medida para empresas del Maule | Apps del Sur',
   ogDescription:
     'Diseñamos y desarrollamos sistemas web, apps móviles e integraciones a medida para empresas que ya no pueden seguir operando con Excel, papel y WhatsApp.',
   canonical: 'https://appsdelsur.cl/',
@@ -26,13 +26,13 @@ export const navItems = [
 export const hero = {
   badge: 'Consultora boutique de software e IA · Centro-sur de Chile',
   titleLine1: 'Software a medida para',
-  titleHighlight: 'empresas que operan en terreno',
+  titleHighlight: 'empresas del Maule',
   description:
-    'Creamos sistemas web, apps móviles e integraciones para pymes que gestionan operaciones reales con planillas, papel y WhatsApp. No vendemos un software genérico: construimos una solución adaptada a su proceso, su equipo y su forma de trabajar.',
-  ctaPrimary: 'Conversemos',
-  ctaPrimaryHref: '#contacto',
-  ctaSecondary: 'Ver enfoque a medida',
-  ctaSecondaryHref: '/enfoque/',
+    'Desde Talca construimos sistemas web, apps de terreno e integraciones para pymes del Maule y del centro-sur. Si hoy su equipo combina planillas, papel y WhatsApp, partimos por un proceso concreto y nos adaptamos a las herramientas que ya usa.',
+  ctaPrimary: 'Cuéntenos qué quiere resolver',
+  ctaPrimaryHref: '#contact-form',
+  ctaSecondary: 'Hacer diagnóstico gratuito',
+  ctaSecondaryHref: '/diagnostico-madurez-digital/',
   subtext:
     'Conversación inicial sin costo · Pocos proyectos en paralelo · Financiamiento CORFO/FIA/SERCOTEC disponible',
 } as const;
@@ -569,21 +569,21 @@ export const sectorPages = {
     url: '/sectores/agricola',
     name: 'Agrícola',
     meta: {
-      title: 'Software Agrícola Chile | Gestión de Operaciones y Mano de Obra — Apps del Sur',
+      title: 'Software agrícola: control de jornales y costos por labor | Apps del Sur',
       description:
-        'Software a medida para empresas agrícolas del centro-sur de Chile. Gestión de mano de obra, costos por hectárea, cuaderno de campo digital y cumplimiento normativo. Financiamiento CORFO/FIA.',
+        'Controle jornales, tratos y costos por labor, cuartel o hectárea con software agrícola a medida para empresas del Maule y del centro-sur.',
       keywords:
         'software agrícola chile, gestión mano de obra agrícola, costos por hectárea, cuaderno de campo digital, software campo chile, digitalización agrícola, software CORFO agrícola',
-      ogTitle: 'Software Agrícola — Gestión de Operaciones y Mano de Obra',
+      ogTitle: 'Software agrícola para controlar jornales y costos por labor',
       ogDescription:
         'Sistema a medida para empresas agrícolas: costos por hectárea, app de terreno offline, cuaderno de campo digital y cumplimiento normativo laboral.',
     },
     hero: {
       badge: 'Software agrícola',
-      titleLine1: 'Gestión de operaciones para',
-      titleHighlight: 'empresas agrícolas del centro-sur',
+      titleLine1: 'Software agrícola para controlar',
+      titleHighlight: 'jornales y costos por labor',
       description:
-        'Un sistema construido para su operación: costos por hectárea, registro de jornales desde terreno, cuaderno de campo digital y reportes automáticos. Sin planillas ni Excel.',
+        'Registre jornadas y tratos desde el campo y vea el costo por labor, predio o hectárea sin esperar el cierre del mes. Podemos partir con una planilla y un solo flujo, sin reemplazar su sistema actual.',
     },
     painPoints: [
       {
