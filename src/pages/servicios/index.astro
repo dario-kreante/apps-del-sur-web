@@ -8,156 +8,228 @@ import Button from '../../components/ui/Button.astro';
 import ArrowRight from '../../components/icons/ArrowRight.astro';
 import { nosotrosPage } from '../../data/content';
 
-const title = 'Servicios de software a medida, agentes IA y consultoría para pymes';
-const description = 'Software a medida, agentes de IA por WhatsApp, integraciones, diagnósticos, consultoría y postulación a fondos públicos para pymes del centro-sur de Chile.';
+const title = 'Servicios de software a medida e IA aplicada en el centro-sur de Chile';
+const description =
+  'Consultora boutique con base en Talca. Software a medida, apps móviles, reportería, agentes de IA por WhatsApp, consultoría IA, mantención por bolsas de horas y postulación a fondos públicos para pymes e instituciones de O\'Higgins a La Araucanía.';
 const canonical = 'https://appsdelsur.cl/servicios/';
 
-const situations = [
-  { problem: 'Seguimos con papel, planillas o sistemas que no se conectan', service: 'Software a medida', href: '/enfoque/' },
-  { problem: 'No damos abasto con las consultas por WhatsApp', service: 'Agentes IA', href: '/agentes/' },
-  { problem: 'La IA está en la mesa, pero no tenemos un plan', service: 'Workshop Brújula IA', href: '/servicios/workshop-brujula-ia/' },
-  { problem: 'No sabemos cómo estamos frente a la Ley 21.719', service: 'Diagnóstico de datos personales', href: '/servicios/diagnostico-datos-personales/' },
-  { problem: 'Queremos postular a un fondo público', service: 'Sprint de postulación', href: '/servicios/sprint-diagnostico-postulacion-fondos/' },
-  { problem: 'Tenemos el plan, pero nos falta quién lo ejecute', service: 'Copiloto Estratégico', href: '/servicios/acompanamiento-copiloto-estrategico/' },
+const principles = [
+  {
+    title: 'Sobre su proceso real',
+    description: 'Levantamos cómo trabaja hoy su equipo, con quienes lo hacen, y construimos alrededor de eso. No le pedimos que se adapte a un sistema de catálogo',
+  },
+  {
+    title: 'Con los equipos que ya tiene',
+    description: 'Lo que construimos funciona en los computadores y celulares de su equipo. No necesita comprar hardware especial para partir',
+  },
+  {
+    title: 'Cerca de su operación',
+    description: 'Estamos en Talca y vamos a terreno. Pocos proyectos a la vez y trato directo con quien construye',
+  },
 ];
 
-const stages = [
+const situations = [
+  { problem: 'Seguimos con papel, planillas o sistemas que no se conectan', service: 'Software a medida', href: '#software-a-medida' },
+  { problem: 'Necesitamos ver nuestros números sin armar planillas cada mes', service: 'Reportería y tableros', href: '#software-a-medida' },
+  { problem: 'No damos abasto con las consultas por WhatsApp', service: 'Agentes IA por WhatsApp', href: '/agentes/' },
+  { problem: 'La IA está en la mesa, pero no tenemos un plan', service: 'Workshop Brújula IA', href: '/servicios/workshop-brujula-ia/' },
+  { problem: 'Tenemos el plan, pero nos falta quién lo ejecute', service: 'Copiloto Estratégico', href: '/servicios/acompanamiento-copiloto-estrategico/' },
+  { problem: 'Ya tenemos un sistema y nadie lo mantiene ni lo mejora', service: 'Mantención y evolución', href: '#mantencion' },
+  { problem: 'Queremos postular a un fondo público', service: 'Postulación a fondos', href: '#fondos' },
+  { problem: 'No sabemos cómo estamos frente a la Ley 21.719', service: 'Diagnóstico de datos personales', href: '/servicios/diagnostico-datos-personales/' },
+];
+
+type Item = { name: string; description: string; meta?: string; href?: string; cta?: string };
+type Line = {
+  id: string;
+  name: string;
+  summary: string;
+  meta: string;
+  href: string;
+  cta: string;
+  items: Item[];
+  note?: string;
+};
+
+const lines: Line[] = [
   {
-    id: 'entender',
-    verb: 'Entender',
-    summary: 'Saber cómo está su empresa antes de invertir',
-    services: [
-      {
-        name: 'Diagnósticos gratuitos',
-        description: 'Madurez digital, madurez en IA y datos personales. Responde en línea y recibe su resultado al terminar.',
-        meta: 'Gratis · Unos 8 minutos',
-        href: '/diagnosticos/',
-        cta: 'Elegir un diagnóstico',
-      },
-      {
-        name: 'Diagnóstico técnico de datos personales',
-        description: 'Revisamos sistemas, planillas y proveedores. Recibe un mapa de sus datos y un plan priorizado frente a la Ley 21.719.',
-        meta: 'Según tamaño y procesos a revisar',
-        href: '/servicios/diagnostico-datos-personales/',
-        cta: 'Ver el diagnóstico',
-      },
+    id: 'software-a-medida',
+    name: 'Software a medida',
+    summary: 'Sistemas construidos alrededor de cómo trabaja su equipo, no al revés. No vendemos software genérico',
+    meta: '8 a 12 semanas · Por etapas',
+    href: '/enfoque/',
+    cta: 'Ver cómo trabajamos',
+    items: [
+      { name: 'Sistemas web de gestión', description: 'Operación, inventario, agenda, fichas, RRHH o lo que hoy vive en planillas, con roles, aprobaciones e historial' },
+      { name: 'Apps móviles para terreno', description: 'Para registrar en terreno desde el celular, incluso sin señal. Los datos se sincronizan al volver la conexión' },
+      { name: 'Reportería y tableros', description: 'Indicadores de costos, avance y productividad actualizados solos, sin consolidar planillas a fin de mes' },
+      { name: 'Automatización e integraciones', description: 'Menos doble digitación. Conectamos su ERP, contabilidad, RRHH o planillas sin obligarlo a partir desde cero' },
+    ],
+    note: 'Cada implementación incluye un taller práctico de IA y 3 meses de Claude Pro para cada participante',
+  },
+  {
+    id: 'agentes-ia',
+    name: 'Agentes IA por WhatsApp',
+    summary: 'Asistentes que atienden por WhatsApp con el vocabulario de su rubro y derivan a una persona cuando corresponde',
+    meta: '2 a 6 semanas · 7 agentes en 8 rubros',
+    href: '/agentes/',
+    cta: 'Ver los agentes',
+    items: [
+      { name: 'Agendamiento y atención', description: 'Agendan, confirman, responden preguntas frecuentes y recuerdan citas' },
+      { name: 'Ventas y retención', description: 'Califican contactos, hacen seguimiento y reactivan clientes que dejaron de comprar' },
+      { name: 'Compliance y rubros regulados', description: 'Agentes para estudios jurídicos, funerarias y procesos con requisitos normativos' },
     ],
   },
   {
-    id: 'decidir',
-    verb: 'Decidir',
-    summary: 'Definir qué conviene hacer primero y qué no vale la pena',
-    services: [
+    id: 'consultoria-ia',
+    name: 'Consultoría IA',
+    summary: 'Para equipos directivos que quieren decidir con criterio dónde la IA genera valor y dónde no vale la pena',
+    meta: 'De 1 día a 12 meses',
+    href: '/servicios/workshop-brujula-ia/',
+    cta: 'Partir por el workshop',
+    items: [
       {
         name: 'Workshop Brújula IA',
-        description: 'Su equipo directivo trabaja sobre su propia empresa y sale con una matriz de madurez, 3 mejoras rápidas y un plan de 90 días.',
+        description: 'Su equipo directivo trabaja sobre su propia empresa y sale con una matriz de madurez, 3 mejoras rápidas y un plan de 90 días',
         meta: '1 día · 4 a 12 personas',
         href: '/servicios/workshop-brujula-ia/',
         cta: 'Ver el workshop',
       },
-    ],
-  },
-  {
-    id: 'construir',
-    verb: 'Construir',
-    summary: 'Convertir la decisión en un sistema que su equipo use a diario',
-    note: 'Cada implementación incluye un taller práctico de IA y 3 meses de Claude Pro para cada participante.',
-    services: [
       {
-        name: 'Software a medida',
-        description: 'Sistemas web y apps móviles construidos alrededor de su proceso, con modo offline cuando la operación lo requiere.',
-        meta: '8 a 12 semanas',
-        href: '/enfoque/',
-        cta: 'Ver cómo trabajamos',
-      },
-      {
-        name: 'Agentes IA por WhatsApp',
-        description: 'Agendan, responden consultas, califican contactos y hacen seguimiento, según lo que necesite su rubro.',
-        meta: '2 a 6 semanas',
-        href: '/agentes/',
-        cta: 'Ver los agentes',
-      },
-      {
-        name: 'Automatización e integraciones',
-        description: 'Reducimos la doble digitación y conectamos su ERP, contabilidad, RRHH o planillas, sin obligarlo a partir desde cero.',
-        meta: 'Según alcance',
-        href: '#contact-form',
-        cta: 'Contarnos su caso',
-      },
-    ],
-  },
-  {
-    id: 'financiar',
-    verb: 'Financiar',
-    summary: 'Buscar cofinanciamiento público cuando el proyecto lo permite',
-    services: [
-      {
-        name: 'Sprint Diagnóstico + Postulación a Fondo',
-        description: 'Construimos el caso de negocio en pesos, elegimos el fondo que aplica y dejamos la postulación entregada. La adjudicación no está garantizada.',
-        meta: '4 a 6 semanas · Parte del pago al adjudicarse',
+        name: 'Sprint Diagnóstico + Postulación',
+        description: 'Construimos el caso de negocio en pesos, elegimos el fondo que aplica y dejamos la postulación entregada',
+        meta: '4 a 6 semanas',
         href: '/servicios/sprint-diagnostico-postulacion-fondos/',
         cta: 'Ver el sprint',
       },
-    ],
-  },
-  {
-    id: 'evolucionar',
-    verb: 'Evolucionar',
-    summary: 'Sostener lo construido y seguir avanzando',
-    services: [
       {
         name: 'Copiloto Estratégico',
-        description: 'Ejecutamos el plan junto a su equipo: proveedores, gestión del cambio, capacitación y medición trimestral de resultados.',
+        description: 'Ejecutamos el plan junto a su equipo: proveedores, gestión del cambio, capacitación y medición trimestral',
         meta: '6, 9 o 12 meses',
         href: '/servicios/acompanamiento-copiloto-estrategico/',
         cta: 'Ver el copiloto',
       },
-      {
-        name: 'Soporte y mejora continua',
-        description: 'Mantención, ajustes y nuevos módulos o reportes para el sistema que ya tiene funcionando.',
-        meta: 'Según alcance',
-        href: '#contact-form',
-        cta: 'Consultar soporte',
-      },
+    ],
+  },
+  {
+    id: 'mantencion',
+    name: 'Mantención y evolución',
+    summary: 'Bolsas de horas mensuales para que el sistema que ya usa siga funcionando y crezca con su operación',
+    meta: 'Bolsa de horas mensual · Según uso',
+    href: '#contact-form',
+    cta: 'Consultar una bolsa de horas',
+    items: [
+      { name: 'Soporte y corrección', description: 'Atendemos errores y dudas de usuarios con un canal directo, sin tickets anónimos' },
+      { name: 'Ajustes al proceso', description: 'Cuando cambia su operación, el sistema cambia con ella: campos, flujos, permisos y reglas' },
+      { name: 'Nuevos módulos y reportes', description: 'Las horas que no se usan en soporte se invierten en lo siguiente que su equipo necesita' },
+    ],
+  },
+  {
+    id: 'fondos',
+    name: 'Postulación a fondos públicos',
+    summary: 'Le ayudamos a identificar el instrumento que corresponde a su empresa y a preparar una postulación sólida',
+    meta: 'Según convocatoria · La adjudicación no está garantizada',
+    href: '/servicios/sprint-diagnostico-postulacion-fondos/',
+    cta: 'Ver cómo postulamos',
+    items: [
+      { name: 'Kit Digital SERCOTEC', description: 'Un primer paso para microempresas que parten su digitalización' },
+      { name: 'SERCOTEC CRECE', description: 'Para micro y pequeñas empresas con un proyecto de crecimiento' },
+      { name: 'CORFO', description: 'Instrumentos de digitalización e innovación para pymes, según región y convocatoria' },
     ],
   },
 ];
 
+const startOptions = [
+  {
+    name: 'Diagnósticos gratuitos',
+    description: 'Madurez digital, madurez en IA y datos personales. Responde en línea y recibe su resultado al terminar',
+    meta: 'Gratis · Unos 8 minutos',
+    href: '/diagnosticos/',
+    cta: 'Elegir un diagnóstico',
+  },
+  {
+    name: 'Diagnóstico técnico de datos personales',
+    description: 'Revisamos sistemas, planillas y proveedores. Recibe un mapa de sus datos y un plan priorizado frente a la Ley 21.719',
+    meta: 'Según tamaño y procesos a revisar',
+    href: '/servicios/diagnostico-datos-personales/',
+    cta: 'Ver el diagnóstico',
+  },
+];
+
+const sectors = [
+  { label: 'Agro, viñas y frutícolas', href: '/sectores/agricola/' },
+  { label: 'Agroindustria y packing', href: '/sectores/fruticola/' },
+  { label: 'Salud y clínicas', href: '/agentes/sectores/clinicas/' },
+  { label: 'Educación superior' },
+  { label: 'Construcción', href: '/agentes/sectores/constructoras/' },
+  { label: 'Hoteles y turismo', href: '/agentes/sectores/hoteles-turismo/' },
+  { label: 'Inmobiliarias', href: '/agentes/sectores/inmobiliarias/' },
+  { label: 'Estudios jurídicos', href: '/agentes/sectores/abogados/' },
+  { label: 'Clubes y gimnasios', href: '/agentes/sectores/clubes-deportivos/' },
+  { label: 'Funerarias', href: '/agentes/sectores/funerarias/' },
+  { label: 'Servicios financieros' },
+];
+
+const regions = [
+  { label: "O'Higgins", href: '/regiones/ohiggins/' },
+  { label: 'Maule', href: '/regiones/maule/' },
+  { label: 'Ñuble', href: '/regiones/nuble/' },
+  { label: 'Biobío', href: '/regiones/biobio/' },
+  { label: 'La Araucanía', href: '/regiones/araucania/' },
+];
+
 const investmentSteps = [
-  { title: 'Conversación inicial', description: 'Sin costo. Entendemos su operación y le decimos si podemos ayudarle.' },
-  { title: 'Diagnóstico', description: 'Revisamos alcance, integraciones y tamaño del equipo.' },
-  { title: 'Propuesta cerrada', description: 'Con inversión, plazos y los fondos públicos que podrían aplicar.' },
+  { title: 'Conversación inicial', description: 'Sin costo. Entendemos su operación y le decimos si podemos ayudarle' },
+  { title: 'Diagnóstico', description: 'Revisamos alcance, integraciones y tamaño del equipo' },
+  { title: 'Propuesta cerrada', description: 'Con inversión, plazos y los fondos públicos que podrían aplicar' },
 ];
 
 const costGuides = [
   { label: 'Software a medida', href: '/blog/cuanto-cuesta-software-a-medida-chile/' },
+  { label: 'Una app móvil', href: '/blog/cuanto-cuesta-app-movil-empresa-chile/' },
   { label: 'Automatizar WhatsApp', href: '/blog/cuanto-cuesta-automatizar-whatsapp-empresa/' },
   { label: 'Implementar IA en una pyme', href: '/blog/cuanto-cuesta-implementar-ia-pyme-chile/' },
 ];
 
-const needOptions = stages.flatMap((stage) => stage.services.map((service) => service.name));
+const needOptions = [
+  ...lines.map((line) => line.name),
+  'Diagnóstico de datos personales',
+];
 
 const { projects } = nosotrosPage;
+
+const absolute = (href: string) => (href.startsWith('#') ? `${canonical}${href}` : `https://appsdelsur.cl${href}`);
 
 const jsonLd = JSON.stringify({
   '@context': 'https://schema.org',
   '@type': 'ItemList',
   name: 'Servicios Apps del Sur',
   description,
-  itemListElement: stages
-    .flatMap((stage) => stage.services)
-    .map((service, index) => ({
-      '@type': 'ListItem',
-      position: index + 1,
-      item: {
-        '@type': 'Service',
-        name: service.name,
-        description: service.description,
-        provider: { '@type': 'Organization', name: 'Apps del Sur', url: 'https://appsdelsur.cl' },
-        areaServed: { '@type': 'Country', name: 'Chile' },
-        url: service.href.startsWith('#') ? `${canonical}${service.href}` : `https://appsdelsur.cl${service.href}`,
+  itemListElement: lines.map((line, index) => ({
+    '@type': 'ListItem',
+    position: index + 1,
+    item: {
+      '@type': 'Service',
+      name: line.name,
+      description: line.summary,
+      provider: {
+        '@type': 'Organization',
+        name: 'Apps del Sur',
+        url: 'https://appsdelsur.cl',
+        address: { '@type': 'PostalAddress', addressLocality: 'Talca', addressRegion: 'Maule', addressCountry: 'CL' },
       },
-    })),
+      areaServed: regions.map((region) => ({ '@type': 'AdministrativeArea', name: `Región de ${region.label}` })),
+      url: `${canonical}#${line.id}`,
+      hasOfferCatalog: {
+        '@type': 'OfferCatalog',
+        name: line.name,
+        itemListElement: line.items.map((item) => ({
+          '@type': 'Offer',
+          itemOffered: { '@type': 'Service', name: item.name, description: item.description, ...(item.href ? { url: absolute(item.href) } : {}) },
+        })),
+      },
+    },
+  })),
 });
 ---
 
@@ -173,15 +245,27 @@ const jsonLd = JSON.stringify({
         <span class="text-gray-500">Servicios</span>
       </nav>
 
-      <header class="max-w-3xl mb-14">
-        <h1 class="text-3xl md:text-5xl font-bold text-gray-900 leading-tight tracking-tight mb-4">Del problema en su operación al sistema funcionando</h1>
-        <p class="text-lg text-gray-600 leading-relaxed">Diagnosticamos, definimos con usted qué conviene hacer y lo construimos: software a medida, agentes de IA por WhatsApp e integraciones con lo que ya usa. Puede entrar por la etapa que necesite.</p>
-        <div class="flex flex-col sm:flex-row sm:flex-wrap gap-3 mt-6">
+      <header class="max-w-3xl mb-12">
+        <p class="inline-flex items-center rounded-full bg-emerald-50 px-3 py-1 text-sm font-medium text-emerald-800 mb-5">Consultora boutique · Base en Talca · Centro-sur de Chile</p>
+        <h1 class="text-3xl md:text-5xl font-bold text-gray-900 leading-tight tracking-tight mb-5">Software a medida e IA aplicada, construidos sobre su proceso real</h1>
+        <p class="text-lg text-gray-600 leading-relaxed">Somos una consultora boutique con base en el Maule y trabajamos con pymes e instituciones de O'Higgins a La Araucanía. No vendemos software genérico: entendemos cómo trabaja su equipo y construimos lo que necesita, desde un sistema de gestión hasta un agente de IA por WhatsApp.</p>
+        <div class="flex flex-col sm:flex-row sm:flex-wrap gap-3 mt-7">
           <Button href="#contact-form" size="lg">Conversemos</Button>
           <Button href="/diagnosticos/" variant="outline" size="lg">Hacer un diagnóstico gratuito</Button>
         </div>
-        <p class="mt-4 text-sm text-gray-500">Conversación inicial sin costo · Pocos proyectos en paralelo</p>
+        <p class="mt-4 text-sm text-gray-500">Conversación inicial sin costo · Pocos proyectos a la vez · Trato directo con quien construye</p>
       </header>
+
+      <section aria-label="Cómo trabajamos" class="mb-20">
+        <ul class="grid md:grid-cols-3 gap-4">
+          {principles.map((principle) => (
+            <li class="rounded-xl bg-gray-50 border border-gray-100 p-5">
+              <p class="font-semibold text-gray-900 mb-1.5">{principle.title}</p>
+              <p class="text-sm text-gray-600 leading-relaxed">{principle.description}</p>
+            </li>
+          ))}
+        </ul>
+      </section>
 
       <section aria-labelledby="situaciones" class="mb-20">
         <h2 id="situaciones" class="text-2xl md:text-3xl font-bold text-gray-900 tracking-tight mb-6">¿Qué le está pasando hoy?</h2>
@@ -200,36 +284,96 @@ const jsonLd = JSON.stringify({
         </ul>
       </section>
 
-      <section aria-labelledby="oferta" class="mb-20">
-        <h2 id="oferta" class="text-2xl md:text-3xl font-bold text-gray-900 tracking-tight mb-2">Todo lo que hacemos</h2>
-        <p class="text-gray-600 mb-8">No necesita recorrer todas las etapas: cada servicio sirve por sí solo</p>
+      <section aria-labelledby="lineas" class="mb-20">
+        <h2 id="lineas" class="text-2xl md:text-3xl font-bold text-gray-900 tracking-tight mb-2">Lo que hacemos</h2>
+        <p class="text-gray-600 mb-8">Cinco líneas de servicio. Puede contratar una sola o combinarlas</p>
+
+        <nav aria-label="Líneas de servicio" class="flex flex-wrap gap-2 mb-6">
+          {lines.map((line) => (
+            <a href={`#${line.id}`} class="rounded-full border border-gray-200 px-3.5 py-1.5 text-sm font-medium text-gray-700 hover:border-emerald-500 hover:text-emerald-800">{line.name}</a>
+          ))}
+        </nav>
 
         <div class="divide-y divide-gray-200 border-y border-gray-200">
-          {stages.map((stage, index) => (
-            <section id={stage.id} aria-labelledby={`${stage.id}-titulo`} class="grid lg:grid-cols-[230px_1fr] gap-5 lg:gap-8 py-8 scroll-mt-24">
+          {lines.map((line, index) => (
+            <section id={line.id} aria-labelledby={`${line.id}-titulo`} class="grid lg:grid-cols-[280px_1fr] gap-5 lg:gap-10 py-10 scroll-mt-24">
               <div>
                 <p class="text-sm font-medium text-emerald-700 mb-1">{String(index + 1).padStart(2, '0')}</p>
-                <h3 id={`${stage.id}-titulo`} class="text-xl font-bold text-gray-900 mb-1">{stage.verb}</h3>
-                <p class="text-sm text-gray-600 leading-relaxed">{stage.summary}</p>
+                <h3 id={`${line.id}-titulo`} class="text-xl md:text-2xl font-bold text-gray-900 mb-2">{line.name}</h3>
+                <p class="text-gray-600 leading-relaxed mb-3">{line.summary}</p>
+                <p class="text-xs text-gray-500 mb-4">{line.meta}</p>
+                <a href={line.href} class="inline-flex items-center gap-1.5 text-sm font-semibold text-emerald-700 hover:text-emerald-800">
+                  {line.cta}
+                  <ArrowRight class="w-4 h-4" />
+                </a>
               </div>
               <div>
-                <div class="grid sm:grid-cols-2 xl:grid-cols-3 gap-4">
-                  {stage.services.map((service) => (
+                <div class:list={['grid gap-4', line.items.length === 4 ? 'sm:grid-cols-2' : 'sm:grid-cols-2 xl:grid-cols-3']}>
+                  {line.items.map((item) => (
                     <article class="flex flex-col rounded-xl border border-gray-200 bg-white p-5">
-                      <h4 class="font-semibold text-gray-900 mb-2">{service.name}</h4>
-                      <p class="text-sm text-gray-600 leading-relaxed mb-4">{service.description}</p>
-                      <p class="mt-auto text-xs text-gray-500 mb-3">{service.meta}</p>
-                      <a href={service.href} class="inline-flex items-center gap-1.5 text-sm font-semibold text-emerald-700 hover:text-emerald-800">
-                        {service.cta}
-                        <ArrowRight class="w-4 h-4" />
-                      </a>
+                      <h4 class="font-semibold text-gray-900 mb-2">{item.name}</h4>
+                      <p class="text-sm text-gray-600 leading-relaxed">{item.description}</p>
+                      {item.meta && <p class="mt-auto pt-4 text-xs text-gray-500">{item.meta}</p>}
+                      {item.href && (
+                        <a href={item.href} class="mt-3 inline-flex items-center gap-1.5 text-sm font-semibold text-emerald-700 hover:text-emerald-800">
+                          {item.cta}
+                          <ArrowRight class="w-4 h-4" />
+                        </a>
+                      )}
                     </article>
                   ))}
                 </div>
-                {stage.note && <p class="mt-4 text-sm text-gray-600">{stage.note}</p>}
+                {line.note && <p class="mt-4 text-sm text-gray-600">{line.note}</p>}
               </div>
             </section>
           ))}
+        </div>
+      </section>
+
+      <section aria-labelledby="empezar" class="mb-20">
+        <h2 id="empezar" class="text-2xl md:text-3xl font-bold text-gray-900 tracking-tight mb-2">¿No sabe por dónde partir?</h2>
+        <p class="text-gray-600 mb-6">Un diagnóstico le muestra dónde está su empresa antes de invertir</p>
+        <div class="grid md:grid-cols-2 gap-4">
+          {startOptions.map((option) => (
+            <article class="flex flex-col rounded-xl border border-emerald-100 bg-emerald-50/40 p-5">
+              <h3 class="font-semibold text-gray-900 mb-2">{option.name}</h3>
+              <p class="text-sm text-gray-600 leading-relaxed mb-4">{option.description}</p>
+              <p class="mt-auto text-xs text-gray-500 mb-3">{option.meta}</p>
+              <a href={option.href} class="inline-flex items-center gap-1.5 text-sm font-semibold text-emerald-700 hover:text-emerald-800">
+                {option.cta}
+                <ArrowRight class="w-4 h-4" />
+              </a>
+            </article>
+          ))}
+        </div>
+      </section>
+
+      <section aria-labelledby="donde" class="mb-20 grid lg:grid-cols-2 gap-10">
+        <div>
+          <h2 id="donde" class="text-2xl md:text-3xl font-bold text-gray-900 tracking-tight mb-2">Rubros con los que trabajamos</h2>
+          <p class="text-gray-600 mb-5">Si su rubro no está en la lista, conversemos igual: partimos por su proceso, no por el sector</p>
+          <ul class="flex flex-wrap gap-2">
+            {sectors.map((sector) => (
+              <li>
+                {sector.href ? (
+                  <a href={sector.href} class="inline-block rounded-full bg-gray-100 px-3.5 py-1.5 text-sm text-gray-700 hover:bg-emerald-50 hover:text-emerald-800">{sector.label}</a>
+                ) : (
+                  <span class="inline-block rounded-full bg-gray-100 px-3.5 py-1.5 text-sm text-gray-700">{sector.label}</span>
+                )}
+              </li>
+            ))}
+          </ul>
+        </div>
+        <div>
+          <h2 class="text-2xl md:text-3xl font-bold text-gray-900 tracking-tight mb-2">Regiones que atendemos</h2>
+          <p class="text-gray-600 mb-5">Desde Talca recorremos el centro-sur. Capacitamos y levantamos procesos en terreno</p>
+          <ul class="flex flex-wrap gap-2">
+            {regions.map((region) => (
+              <li>
+                <a href={region.href} class="inline-block rounded-full bg-gray-100 px-3.5 py-1.5 text-sm text-gray-700 hover:bg-emerald-50 hover:text-emerald-800">{region.label}</a>
+              </li>
+            ))}
+          </ul>
         </div>
       </section>
 
