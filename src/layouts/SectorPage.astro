@@ -87,6 +87,7 @@ const { meta, hero, painPoints, features, faq, relatedBlogSlugs, comparison } = 
 const HeroComponent = heroComponents[sectorData.slug];
 
 const isCuaderno = sectorData.slug === 'cuaderno-de-campo';
+const isAgricola = sectorData.slug === 'agricola';
 
 const jsonLd = isCuaderno
   ? JSON.stringify({
@@ -160,11 +161,11 @@ const jsonLd = isCuaderno
               {hero.description}
             </p>
             <div class="flex flex-col sm:flex-row gap-3">
-              <Button href="/#contacto" size="lg">
-                Solicitar diagn&oacute;stico gratuito
+              <Button href={isAgricola ? '#contact-form' : '/#contacto'} size="lg">
+                {isAgricola ? 'Consultar por un piloto' : 'Solicitar diagnóstico gratuito'}
               </Button>
-              <Button href="/#financiamiento" variant="outline" size="lg">
-                Conocer financiamiento
+              <Button href={isAgricola ? '#ejemplo-agricola' : '/#financiamiento'} variant="outline" size="lg">
+                {isAgricola ? 'Ver un ejemplo' : 'Conocer financiamiento'}
               </Button>
             </div>
           </div>
@@ -179,6 +180,16 @@ const jsonLd = isCuaderno
         </div>
       </div>
     </section>
+
+    {isAgricola && (
+      <section id="ejemplo-agricola" aria-labelledby="ejemplo-agricola-titulo" class="scroll-mt-24 bg-emerald-50 py-12">
+        <div class="mx-auto max-w-[1200px] px-6">
+          <h2 id="ejemplo-agricola-titulo" class="mb-3 text-2xl font-bold text-gray-900">De la planilla de jornales al costo diario de cada labor</h2>
+          <p class="max-w-3xl leading-relaxed text-gray-700">Por ejemplo, una cuadrilla registra una poda por jornada y otra registra un raleo a trato. En vez de esperar la liquidación, el encargado revisa cuánto costó cada labor por cuartel y qué registros faltan. Un piloto permite probar ese flujo con una planilla de muestra y un predio, antes de ampliar a toda la operación.</p>
+          <a class="mt-4 inline-block font-semibold text-emerald-800 underline" href="#contact-form">Cuéntenos cómo registran hoy sus jornadas</a>
+        </div>
+      </section>
+    )}
 
     <!-- Pain Points Section -->
     <section class="py-20 bg-gray-50">

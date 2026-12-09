@@ -64,7 +64,7 @@ http.createServer(async (req,res)=>{
   if (process.env.QA_STATIC === '1') {
    const root = resolve('.vercel/output/static');
    let path = resolve(root, '.' + new URL(req.url, 'http://localhost').pathname);
-   if (!path.startsWith(root + sep)) { res.statusCode=403; res.end(); return; }
+   if (path !== root && !path.startsWith(root + sep)) { res.statusCode=403; res.end(); return; }
    if (!extname(path)) path = resolve(path, 'index.html');
    const types = {'.html':'text/html; charset=utf-8','.js':'application/javascript','.css':'text/css','.json':'application/json','.svg':'image/svg+xml','.png':'image/png','.jpg':'image/jpeg','.webp':'image/webp','.woff2':'font/woff2'};
    try { const content=await readFile(path); res.setHeader('Content-Type',types[extname(path)]||'application/octet-stream'); res.end(content); }

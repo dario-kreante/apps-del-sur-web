@@ -67,16 +67,3 @@ const whatsappUrl = 'https://wa.me/56945262335?text=Hola%2C%20me%20interesa%20sa
     }
   }
 </style>
-
-<script is:inline>
-  document.getElementById('whatsapp-float')?.addEventListener('click', function() {
-    if (typeof window.dataLayer !== 'undefined') {
-      window.dataLayer.push({
-        event: 'whatsapp_click',
-        event_category: 'contacto',
-        event_label: 'boton_flotante',
-        value: 1
-      });
-    }
-  });
-</script>

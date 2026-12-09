@@ -281,7 +281,13 @@
       modalInertState = null;
       if (continueForward) {
         state.milestones = [...new Set([...state.milestones, key])]; delete state.pendingMilestone;
-        if (isLast) { state.finished = Date.now(); state.screen = 'results'; render(); celebrate(); }
+        if (isLast) {
+          if (!state.finished) {
+            state.finished = Date.now();
+            (window.dataLayer ||= []).push({ event: 'assessment_completed', assessment_type: data.type });
+          }
+          state.screen = 'results'; render(); celebrate();
+        }
         else { state.idx += 1; state.screen = 'quiz'; render(); focusQuestion(); }
       } else {
         state.screen = 'quiz'; render(); focusQuestion();
